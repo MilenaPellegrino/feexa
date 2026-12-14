@@ -1,12 +1,12 @@
 
 const startDates = [
-    new Date("2026-11-30"),
-    new Date("2026-12-14"),
-    new Date("2027-02-10"),
-    new Date("2027-02-24"),
-    new Date("2027-06-28"),
-    new Date("2027-07-19"),
-    new Date("2027-08-02"),
+    new Date(2026, 10, 30),
+    new Date(2026, 11, 14),
+    new Date(2027, 1, 10),
+    new Date(2027, 1, 24),
+    new Date(2027, 5, 28),
+    new Date(2027, 6, 19),
+    new Date(2027, 7, 2),
 ];
 const ExamdatesByCareer = {
     computacion: {
@@ -339,7 +339,15 @@ function calculateDatesExam() {
 
         startDates.forEach((fechaInicio, index) => {
             const examDate = new Date(fechaInicio);
-            examDate.setDate(fechaInicio.getDate() + dayExamen);
+            // El día 1 coincide con la fecha de inicio; los días siguientes saltan sábados y domingos.
+            let examDaysRemaining = dayExamen - 1;
+            while (examDaysRemaining > 0) {
+                examDate.setDate(examDate.getDate() + 1);
+                const weekday = examDate.getDay();
+                if (weekday !== 0 && weekday !== 6) {
+                    examDaysRemaining--;
+                }
+            }
 
             // Determinamos a qué grupo de exámenes pertenece según el mes
             const examMonth = examDate.getMonth() + 1; // 1 a 12
